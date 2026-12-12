@@ -1,0 +1,6 @@
+info:
+  name: tags
+  type: folder
+
+request:
+  auth: inherit

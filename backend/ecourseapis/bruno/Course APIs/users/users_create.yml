@@ -1,0 +1,84 @@
+info:
+  name: users_create
+  type: http
+  seq: 1
+  tags:
+    - users
+
+http:
+  method: POST
+  url: "{{baseUrl}}/users/"
+  body:
+    type: multipart-form
+    data:
+      - name: first_name
+        type: text
+        value: ""
+      - name: last_name
+        type: text
+        value: ""
+      - name: username
+        type: text
+        value: ""
+        description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.
+      - name: email
+        type: text
+        value: ""
+      - name: password
+        type: text
+        value: ""
+  auth: inherit
+
+runtime:
+  variables:
+    - name: baseUrl
+      value: http://127.0.0.1:8000/
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 201 Response
+    request:
+      url: "{{baseUrl}}/users/"
+      method: POST
+      body:
+        type: multipart-form
+        data:
+          - name: first_name
+            type: text
+            value: ""
+          - name: last_name
+            type: text
+            value: ""
+          - name: username
+            type: text
+            value: ""
+            description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.
+          - name: email
+            type: text
+            value: ""
+          - name: password
+            type: text
+            value: ""
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "id": 0,
+            "first_name": "",
+            "last_name": "",
+            "username": "",
+            "email": "",
+            "password": ""
+          }

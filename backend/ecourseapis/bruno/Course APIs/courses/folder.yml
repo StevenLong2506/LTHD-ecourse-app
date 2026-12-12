@@ -1,0 +1,6 @@
+info:
+  name: courses
+  type: folder
+
+request:
+  auth: inherit

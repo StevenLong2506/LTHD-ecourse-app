@@ -17,7 +17,6 @@ import pymysql
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
@@ -29,7 +28,7 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
-CKEDITOR_UPLOAD_PATH='ckeditors/lessons/'
+CKEDITOR_UPLOAD_PATH = 'ckeditors/lessons/'
 # Application definition
 
 INSTALLED_APPS = [
@@ -41,7 +40,10 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "courses.apps.CoursesConfig",
     'ckeditor',
-    'ckeditor_uploader'
+    'ckeditor_uploader',
+    'rest_framework',
+    'drf_yasg',
+    'oauth2_provider',
 ]
 
 MIDDLEWARE = [
@@ -73,7 +75,6 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "ecourseapis.wsgi.application"
 
-
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
@@ -83,7 +84,7 @@ DATABASES = {
         'NAME': 'coursedb',
         'USER': 'root',
         'PASSWORD': 'Abc123',
-        'HOST': '' # mặc định localhost
+        'HOST': ''  # mặc định localhost
     }
 }
 
@@ -108,7 +109,6 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
@@ -120,7 +120,6 @@ USE_I18N = True
 
 USE_TZ = True
 
-
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
@@ -128,7 +127,6 @@ STATIC_URL = "static/"
 
 # Media files (ảnh người dùng upload)
 MEDIA_ROOT = '%s/courses/static/' % BASE_DIR
-
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
@@ -138,3 +136,20 @@ MAILERS = {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
     },
 }
+
+import cloudinary.api
+
+cloudinary.config(
+    cloud_name="dyjdromdd",
+    api_key="637151337155997",
+    api_secret="Ypv7wLEEZSdtey5II_Rv1DJXsm0"
+)
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'oauth2_provider.contrib.rest_framework.OAuth2Authentication',
+    )
+}
+
+CLIENT_ID =  'KtTovz28DGB4qBrCWSPfz6xu8sZpzOxS6Q3K7qDv'
+CLIENT_SECRET_KEY = '7wXsaEL730NGJZfSyc0waO0QypqgNc2BdaBSQLhtbiGQSdHiLaNXuPKtfrKkgomO72w0HDVXlD581XHNJVT0C5SjZliEck3uHpzNFxzW4hj6wOqirJ4ZrqP7yRxxRqO7'

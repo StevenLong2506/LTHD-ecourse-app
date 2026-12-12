@@ -1,0 +1,38 @@
+info:
+  name: Get token
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/o/token/"
+  body:
+    type: multipart-form
+    data:
+      - name: client_id
+        type: text
+        value: KtTovz28DGB4qBrCWSPfz6xu8sZpzOxS6Q3K7qDv
+      - name: client_secret
+        type: text
+        value: 7wXsaEL730NGJZfSyc0waO0QypqgNc2BdaBSQLhtbiGQSdHiLaNXuPKtfrKkgomO72w0HDVXlD581XHNJVT0C5SjZliEck3uHpzNFxzW4hj6wOqirJ4ZrqP7yRxxRqO7
+      - name: username
+        type: text
+        value: test1
+      - name: password
+        type: text
+        value: "1"
+      - name: grant_type
+        type: text
+        value: password
+
+runtime:
+  variables:
+    - name: baseUrl
+      value: http://127.0.0.1:8000/
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

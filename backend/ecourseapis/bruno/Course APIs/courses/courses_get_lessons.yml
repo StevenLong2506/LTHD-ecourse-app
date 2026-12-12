@@ -1,0 +1,56 @@
+info:
+  name: courses_get_lessons
+  type: http
+  seq: 2
+  tags:
+    - courses
+
+http:
+  method: GET
+  url: "{{baseUrl}}/courses/:id/lessons/"
+  params:
+    - name: id
+      value: ""
+      type: path
+      description: A unique integer value identifying this course.
+  auth: inherit
+
+runtime:
+  variables:
+    - name: baseUrl
+      value: http://127.0.0.1:8000/
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    request:
+      url: "{{baseUrl}}/courses/:id/lessons/"
+      method: GET
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: A unique integer value identifying this course.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "id": 0,
+            "subject": "",
+            "created_at": "",
+            "updated_at": "",
+            "category": 0,
+            "image": ""
+          }

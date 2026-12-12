@@ -1,0 +1,56 @@
+info:
+  name: lessons_read
+  type: http
+  seq: 1
+  tags:
+    - lessons
+
+http:
+  method: GET
+  url: "{{baseUrl}}/lessons/:id/"
+  params:
+    - name: id
+      value: "1"
+      type: path
+  auth: inherit
+
+runtime:
+  variables:
+    - name: baseUrl
+      value: http://127.0.0.1:8000/
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    request:
+      url: "{{baseUrl}}/lessons/:id/"
+      method: GET
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: A unique integer value identifying this lesson.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "id": 0,
+            "subject": "",
+            "created_at": "",
+            "updated_at": "",
+            "image": "",
+            "content": "",
+            "tags": []
+          }
