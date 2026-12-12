@@ -1,0 +1,75 @@
+info:
+  name: courses_list
+  type: http
+  seq: 1
+  tags:
+    - courses
+
+http:
+  method: GET
+  url: "{{baseUrl}}/courses/"
+  params:
+    - name: search
+      value: ""
+      type: query
+      description: A search term.
+      disabled: true
+    - name: page
+      value: ""
+      type: query
+      description: A page number within the paginated result set.
+      disabled: true
+  auth: inherit
+
+runtime:
+  variables:
+    - name: baseUrl
+      value: http://127.0.0.1:8000/
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    request:
+      url: "{{baseUrl}}/courses/"
+      method: GET
+      params:
+        - name: search
+          value: ""
+          type: query
+          description: A search term.
+          disabled: true
+        - name: page
+          value: ""
+          type: query
+          description: A page number within the paginated result set.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "count": 0,
+            "next": "",
+            "previous": "",
+            "results": [
+              {
+                "id": 0,
+                "subject": "",
+                "created_at": "",
+                "updated_at": "",
+                "category": 0,
+                "image": ""
+              }
+            ]
+          }

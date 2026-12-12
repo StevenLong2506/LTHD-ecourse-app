@@ -1,0 +1,35 @@
+info:
+  name: Update
+  type: http
+  seq: 3
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/users/current-user/"
+  body:
+    type: multipart-form
+    data:
+      - name: first_name
+        type: text
+        value: Long
+      - name: last_name
+        type: text
+        value: Tat Van
+      - name: email
+        type: text
+        value: abc123@gmail.com
+  auth:
+    type: bearer
+    token: 1rgM2uqO6gHAN6SSCV6NflSskuoLwx
+
+runtime:
+  variables:
+    - name: baseUrl
+      value: http://127.0.0.1:8000
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

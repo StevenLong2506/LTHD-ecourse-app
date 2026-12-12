@@ -1,0 +1,39 @@
+info:
+  name: tags_list
+  type: http
+  seq: 1
+  tags:
+    - tags
+
+http:
+  method: GET
+  url: "{{baseUrl}}/tags/"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    request:
+      url: "{{baseUrl}}/tags/"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "id": 0,
+              "name": ""
+            }
+          ]
